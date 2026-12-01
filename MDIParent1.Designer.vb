@@ -35,6 +35,7 @@ Partial Class MDIParent1
         Me.RefreshToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ForzaScaricoNuovoXMLToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.PianiSchedulatiToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.OpzioniToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ConnessioneToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.DaFilesXmlToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
@@ -69,12 +70,12 @@ Partial Class MDIParent1
         'MenuStrip
         '
         Me.MenuStrip.ImageScalingSize = New System.Drawing.Size(24, 24)
-        Me.MenuStrip.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.RefreshToolStripMenuItem, Me.OpzioniToolStripMenuItem, Me.WindowsMenu, Me.HelpToolStripMenuItem, Me.ExitToolStripMenuItem})
+        Me.MenuStrip.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.RefreshToolStripMenuItem, Me.PianiSchedulatiToolStripMenuItem, Me.OpzioniToolStripMenuItem, Me.WindowsMenu, Me.HelpToolStripMenuItem, Me.ExitToolStripMenuItem})
         Me.MenuStrip.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip.MdiWindowListItem = Me.WindowsMenu
         Me.MenuStrip.Name = "MenuStrip"
         Me.MenuStrip.Padding = New System.Windows.Forms.Padding(5, 1, 0, 1)
-        Me.MenuStrip.Size = New System.Drawing.Size(937, 30)
+        Me.MenuStrip.Size = New System.Drawing.Size(937, 26)
         Me.MenuStrip.TabIndex = 5
         Me.MenuStrip.Text = "MenuStrip"
         '
@@ -82,7 +83,7 @@ Partial Class MDIParent1
         '
         Me.RefreshToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem1, Me.ForzaScaricoNuovoXMLToolStripMenuItem})
         Me.RefreshToolStripMenuItem.Name = "RefreshToolStripMenuItem"
-        Me.RefreshToolStripMenuItem.Size = New System.Drawing.Size(64, 28)
+        Me.RefreshToolStripMenuItem.Size = New System.Drawing.Size(64, 24)
         Me.RefreshToolStripMenuItem.Text = "Carica"
         '
         'ToolStripMenuItem1
@@ -97,13 +98,19 @@ Partial Class MDIParent1
         Me.ForzaScaricoNuovoXMLToolStripMenuItem.Size = New System.Drawing.Size(346, 26)
         Me.ForzaScaricoNuovoXMLToolStripMenuItem.Text = "Forza Caricamento Nuovo XML e Tasks"
         '
+        'PianiSchedulatiToolStripMenuItem
+        '
+        Me.PianiSchedulatiToolStripMenuItem.Name = "PianiSchedulatiToolStripMenuItem"
+        Me.PianiSchedulatiToolStripMenuItem.Size = New System.Drawing.Size(128, 24)
+        Me.PianiSchedulatiToolStripMenuItem.Text = "Piani Schedulati"
+        '
         'OpzioniToolStripMenuItem
         '
         Me.OpzioniToolStripMenuItem.Checked = True
         Me.OpzioniToolStripMenuItem.CheckState = System.Windows.Forms.CheckState.Checked
         Me.OpzioniToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ConnessioneToolStripMenuItem, Me.VisualizzazionePersonaleToolStripMenuItem, Me.DataRiferimentoToolStripMenuItem, Me.UltimiReportGeneratiToolStripMenuItem})
         Me.OpzioniToolStripMenuItem.Name = "OpzioniToolStripMenuItem"
-        Me.OpzioniToolStripMenuItem.Size = New System.Drawing.Size(75, 28)
+        Me.OpzioniToolStripMenuItem.Size = New System.Drawing.Size(75, 24)
         Me.OpzioniToolStripMenuItem.Text = "Opzioni"
         '
         'ConnessioneToolStripMenuItem
@@ -162,7 +169,7 @@ Partial Class MDIParent1
         '
         Me.WindowsMenu.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CascadeToolStripMenuItem, Me.TileVerticalToolStripMenuItem, Me.TileHorizontalToolStripMenuItem, Me.CloseAllToolStripMenuItem, Me.ArrangeIconsToolStripMenuItem})
         Me.WindowsMenu.Name = "WindowsMenu"
-        Me.WindowsMenu.Size = New System.Drawing.Size(84, 28)
+        Me.WindowsMenu.Size = New System.Drawing.Size(84, 24)
         Me.WindowsMenu.Text = "&Windows"
         '
         'CascadeToolStripMenuItem
@@ -199,7 +206,7 @@ Partial Class MDIParent1
         '
         Me.HelpToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AboutToolStripMenuItem, Me.ImpostazioniToolStripMenuItem, Me.LogUltimiAccessiToolStripMenuItem, Me.PasswordOracleToolStripMenuItem})
         Me.HelpToolStripMenuItem.Name = "HelpToolStripMenuItem"
-        Me.HelpToolStripMenuItem.Size = New System.Drawing.Size(55, 28)
+        Me.HelpToolStripMenuItem.Size = New System.Drawing.Size(55, 24)
         Me.HelpToolStripMenuItem.Text = "Help"
         '
         'AboutToolStripMenuItem
@@ -236,7 +243,7 @@ Partial Class MDIParent1
         'ExitToolStripMenuItem
         '
         Me.ExitToolStripMenuItem.Name = "ExitToolStripMenuItem"
-        Me.ExitToolStripMenuItem.Size = New System.Drawing.Size(47, 28)
+        Me.ExitToolStripMenuItem.Size = New System.Drawing.Size(47, 24)
         Me.ExitToolStripMenuItem.Text = "Exit"
         '
         'StatusStrip
@@ -329,4 +336,5 @@ Partial Class MDIParent1
     Friend WithEvents PasswordOracleToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ForzaScaricoNuovoXMLToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ToolStripMenuItem1 As ToolStripMenuItem
+    Friend WithEvents PianiSchedulatiToolStripMenuItem As ToolStripMenuItem
 End Class

@@ -8,6 +8,7 @@ Imports log4net.Repository.Hierarchy
 Imports Oracle.ManagedDataAccess.Client
 
 Imports System.Diagnostics
+Imports ADODB
 
 
 'Imports System.IO
@@ -28,6 +29,7 @@ Public Class MDIParent1
 #End If
 
     Public filePC As ClassFileXML
+    Public fileSchedulazioni As ClassFileXML
 
     Public lConnessioneDB As New List(Of ConnessioneDB)
     Public intDBScelto As Integer
@@ -313,6 +315,9 @@ Public Class MDIParent1
 
             filePC = New ClassFileXML("PC ufficio", ConfigurationManager.AppSettings("tempfolder"), ConfigurationManager.AppSettings("Remotefolder"), ConfigurationManager.AppSettings("FilePathPC"), "Errore durante Caricamento Utenti Procedura")
 
+            fileSchedulazioni = New ClassFileXML("FileSchedulazione", ConfigurationManager.AppSettings("tempfolder"), ConfigurationManager.AppSettings("Remotefolder"), ConfigurationManager.AppSettings("FileSchedulazioni"), "Errore")
+
+
             Dim utente As New ClassUtente(
                 Environment.UserName,
                 Environment.UserDomainName,
@@ -353,7 +358,9 @@ Public Class MDIParent1
             End If
 
 
-            If Command.ToUpper.Trim = "/NOTIFY" Then Call RiduciANotify()
+            ''If Command.ToUpper.Trim = "/NOTIFY" Then
+            Call RiduciANotify()
+            ''End If
 
             NascondiMenuinutili()
             'richiama il caricamento delle immagini
@@ -576,6 +583,22 @@ Public Class MDIParent1
         '     MsgBox("informazioni disponibili solo per connessione a XML")
         '    End If
     End Sub
+
+
+
+    Private Sub PianiSchedulatiToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PianiSchedulatiToolStripMenuItem.Click
+        ApriFrmScheduler()
+    End Sub
+
+    Private Sub ApriFrmScheduler()
+
+        FrmScheduler.MdiParent = Me
+        '     If intDBScelto = 9 Then
+        FrmScheduler.Show()
+
+    End Sub
+
+
 
     ''' <summary>
     ''' avvia la chiusura dell'applicazione richiamando il salvataggio delle impostazioni di ogni form aperta

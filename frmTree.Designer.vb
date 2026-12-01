@@ -34,6 +34,9 @@ Partial Class FrmTree
         Me.UOPidToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.UOPdescriToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.IDcedToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.BindingDipendentiUOP = New System.Windows.Forms.BindingSource(Me.components)
+        Me.ContextMenuStrip2 = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.ToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.TabControl1 = New System.Windows.Forms.TabControl()
         Me.TabPageUO = New System.Windows.Forms.TabPage()
         Me.SplitContainerUO = New System.Windows.Forms.SplitContainer()
@@ -65,10 +68,9 @@ Partial Class FrmTree
         Me.Label9 = New System.Windows.Forms.Label()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.textProcesso = New System.Windows.Forms.TextBox()
-        Me.BindingDipendentiUOP = New System.Windows.Forms.BindingSource(Me.components)
-        Me.ContextMenuStrip2 = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.ToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ContextMenuStrip1.SuspendLayout()
+        CType(Me.BindingDipendentiUOP, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.ContextMenuStrip2.SuspendLayout()
         Me.TabControl1.SuspendLayout()
         Me.TabPageUO.SuspendLayout()
         CType(Me.SplitContainerUO, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -83,8 +85,6 @@ Partial Class FrmTree
         Me.SplitContainerProcess.Panel1.SuspendLayout()
         Me.SplitContainerProcess.SuspendLayout()
         Me.GroupBox3.SuspendLayout()
-        CType(Me.BindingDipendentiUOP, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.ContextMenuStrip2.SuspendLayout()
         Me.SuspendLayout()
         '
         'ContextMenuStrip1
@@ -151,6 +151,23 @@ Partial Class FrmTree
         Me.IDcedToolStripMenuItem.Name = "IDcedToolStripMenuItem"
         Me.IDcedToolStripMenuItem.Size = New System.Drawing.Size(164, 26)
         Me.IDcedToolStripMenuItem.Text = "IDced"
+        '
+        'BindingDipendentiUOP
+        '
+        Me.BindingDipendentiUOP.Sort = "Descrizione"
+        '
+        'ContextMenuStrip2
+        '
+        Me.ContextMenuStrip2.ImageScalingSize = New System.Drawing.Size(24, 24)
+        Me.ContextMenuStrip2.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem1})
+        Me.ContextMenuStrip2.Name = "ContextMenuStrip1"
+        Me.ContextMenuStrip2.Size = New System.Drawing.Size(158, 28)
+        '
+        'ToolStripMenuItem1
+        '
+        Me.ToolStripMenuItem1.Name = "ToolStripMenuItem1"
+        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(157, 24)
+        Me.ToolStripMenuItem1.Text = "Vai a Owner"
         '
         'TabControl1
         '
@@ -512,23 +529,6 @@ Partial Class FrmTree
         Me.textProcesso.Size = New System.Drawing.Size(340, 22)
         Me.textProcesso.TabIndex = 11
         '
-        'BindingDipendentiUOP
-        '
-        Me.BindingDipendentiUOP.Sort = "Descrizione"
-        '
-        'ContextMenuStrip2
-        '
-        Me.ContextMenuStrip2.ImageScalingSize = New System.Drawing.Size(24, 24)
-        Me.ContextMenuStrip2.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem1})
-        Me.ContextMenuStrip2.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip2.Size = New System.Drawing.Size(158, 28)
-        '
-        'ToolStripMenuItem1
-        '
-        Me.ToolStripMenuItem1.Name = "ToolStripMenuItem1"
-        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(157, 24)
-        Me.ToolStripMenuItem1.Text = "Vai a Owner"
-        '
         'FrmTree
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
@@ -545,6 +545,8 @@ Partial Class FrmTree
         Me.StartPosition = System.Windows.Forms.FormStartPosition.Manual
         Me.Text = "Tree"
         Me.ContextMenuStrip1.ResumeLayout(False)
+        CType(Me.BindingDipendentiUOP, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ContextMenuStrip2.ResumeLayout(False)
         Me.TabControl1.ResumeLayout(False)
         Me.TabPageUO.ResumeLayout(False)
         Me.SplitContainerUO.Panel1.ResumeLayout(False)
@@ -562,8 +564,6 @@ Partial Class FrmTree
         Me.SplitContainerProcess.ResumeLayout(False)
         Me.GroupBox3.ResumeLayout(False)
         Me.GroupBox3.PerformLayout()
-        CType(Me.BindingDipendentiUOP, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ContextMenuStrip2.ResumeLayout(False)
         Me.ResumeLayout(False)
 
     End Sub

@@ -12,7 +12,7 @@
     <AssemblyName>TreeOrganizzazione</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsForms</MyType>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <OptionExplicit>On</OptionExplicit>
     <OptionCompare>Binary</OptionCompare>
     <OptionStrict>Off</OptionStrict>
@@ -94,8 +94,8 @@
       <HintPath>\\fsspheranas.gbbper.priv\spheranas\ShareGestione\DLL Comuni\log4net.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.10.0.12\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.11.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Bcl.HashCode, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Bcl.HashCode.6.0.0\lib\net462\Microsoft.Bcl.HashCode.dll</HintPath>
@@ -107,7 +107,9 @@
     <Reference Include="Oracle.ManagedDataAccess, Version=4.122.23.1, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
       <HintPath>packages\Oracle.ManagedDataAccess.23.26.301\lib\net472\Oracle.ManagedDataAccess.dll</HintPath>
     </Reference>
-    <Reference Include="System" />
+    <Reference Include="System">
+      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.dll</HintPath>
+    </Reference>
     <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
     </Reference>
@@ -131,8 +133,8 @@
     <Reference Include="System.Formats.Nrbf, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\System.Formats.Nrbf.10.0.12\lib\net462\System.Formats.Nrbf.dll</HintPath>
     </Reference>
-    <Reference Include="System.IO.Pipelines, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.IO.Pipelines.10.0.12\lib\net462\System.IO.Pipelines.dll</HintPath>
+    <Reference Include="System.IO.Pipelines, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.IO.Pipelines.11.0.0\lib\net462\System.IO.Pipelines.dll</HintPath>
     </Reference>
     <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
@@ -154,11 +156,11 @@
     <Reference Include="System.Security.Cryptography.ProtectedData, Version=10.0.0.12, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>packages\System.Security.Cryptography.ProtectedData.10.0.12\lib\net462\System.Security.Cryptography.ProtectedData.dll</HintPath>
     </Reference>
-    <Reference Include="System.Text.Encodings.Web, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Text.Encodings.Web.10.0.12\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    <Reference Include="System.Text.Encodings.Web, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Text.Encodings.Web.11.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
     </Reference>
-    <Reference Include="System.Text.Json, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Text.Json.10.0.12\lib\net462\System.Text.Json.dll</HintPath>
+    <Reference Include="System.Text.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Text.Json.11.0.0\lib\net462\System.Text.Json.dll</HintPath>
     </Reference>
     <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
@@ -182,6 +184,9 @@
     <Import Include="System.Windows.Forms" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ClassScheduler.vb" />
+    <Compile Include="ClassFase.vb" />
+    <Compile Include="ClassPiano.vb" />
     <Compile Include="ClassNodoAlberoProcessi.vb" />
     <Compile Include="ClassNodoTeam.vb" />
     <Compile Include="ClassFileXML.vb" />
@@ -192,6 +197,25 @@
     <Compile Include="clsINI.vb" />
     <Compile Include="clsSQL.vb" />
     <Compile Include="CryptoHelper.vb" />
+    <Compile Include="FrmFase.Designer.vb">
+      <DependentUpon>FrmFase.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmFase.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmPiano.Designer.vb">
+      <DependentUpon>FrmPiano.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPiano.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModScheduler.vb" />
+    <Compile Include="FrmScheduler.Designer.vb">
+      <DependentUpon>FrmScheduler.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmScheduler.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormPersistente.vb" />
     <Compile Include="frmProcesso.Designer.vb">
       <DependentUpon>frmProcesso.vb</DependentUpon>
@@ -229,6 +253,7 @@
     <Compile Include="ModProfilazione.vb" />
     <Compile Include="ModCaricamento.vb" />
     <Compile Include="ModReport.vb" />
+    <Compile Include="Enumerazioni.vb" />
     <Compile Include="OracleToXML.vb" />
     <Compile Include="ScegliData.Designer.vb">
       <DependentUpon>ScegliData.vb</DependentUpon>
@@ -332,14 +357,23 @@
     <None Include="TreeOrganizzazione_TemporaryKey.pfx" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="FrmFase.resx">
+      <DependentUpon>FrmFase.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmFileInfo.resx">
       <DependentUpon>frmFileInfo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPiano.resx">
+      <DependentUpon>FrmPiano.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmProcesso.resx">
       <DependentUpon>frmProcesso.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmPwdOracle.resx">
       <DependentUpon>frmPwdOracle.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmScheduler.resx">
+      <DependentUpon>FrmScheduler.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmTeam.resx">
       <DependentUpon>frmTeam.vb</DependentUpon>

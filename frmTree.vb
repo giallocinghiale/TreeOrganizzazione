@@ -1071,6 +1071,8 @@ Public Class FrmTree
         End If
     End Sub
 
+    Private Sub TabControl1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles TabControl1.SelectedIndexChanged
 
+    End Sub
 End Class
 

@@ -82,6 +82,8 @@
         strInfodiUpdate &= "20261118 Aggiunta salvataggio delle posizioni e dimensioni delle finestre secondarie, aggiunta log su test configurazioni oracle" & vbCrLf
         strInfodiUpdate &= "20261120 aggiunta log per gestione memoria e correzioi sui caricamenti" & vbCrLf
         strInfodiUpdate &= "20261121 ottimizzazione report dei processi, correzioni di label varie, ripristino ordinamento su descrizione colonne dipendenti" & vbCrLf
+        strInfodiUpdate &= "20261127 aggiunta codice a github" & vbCrLf
+        strInfodiUpdate &= "20261201 creazione prima bozza per schedulazione"
 
         Me.TextBoxDescription.AppendText(strInfodiUpdate) ''My.Application.Info.Description
         Timer1.Enabled = True
