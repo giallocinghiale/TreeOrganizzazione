@@ -40,8 +40,8 @@
     <MinimumRequiredVersion>1.1.0.4</MinimumRequiredVersion>
     <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
     <WebPage>publish.htm</WebPage>
-    <ApplicationRevision>7</ApplicationRevision>
-    <ApplicationVersion>3.0.0.%2a</ApplicationVersion>
+    <ApplicationRevision>9</ApplicationRevision>
+    <ApplicationVersion>3.2.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -197,6 +197,12 @@
     <Compile Include="clsINI.vb" />
     <Compile Include="clsSQL.vb" />
     <Compile Include="CryptoHelper.vb" />
+    <Compile Include="frmSearchSched.Designer.vb">
+      <DependentUpon>frmSearchSched.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSearchSched.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmFase.Designer.vb">
       <DependentUpon>FrmFase.vb</DependentUpon>
     </Compile>
@@ -374,6 +380,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmScheduler.resx">
       <DependentUpon>FrmScheduler.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSearchSched.resx">
+      <DependentUpon>frmSearchSched.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmTeam.resx">
       <DependentUpon>frmTeam.vb</DependentUpon>

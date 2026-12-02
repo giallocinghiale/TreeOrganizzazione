@@ -1074,5 +1074,9 @@ Public Class FrmTree
     Private Sub TabControl1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles TabControl1.SelectedIndexChanged
 
     End Sub
+
+    Private Sub searchDIP_TextChanged(sender As Object, e As EventArgs) Handles searchDIP.TextChanged
+
+    End Sub
 End Class
 

@@ -83,7 +83,8 @@
         strInfodiUpdate &= "20261120 aggiunta log per gestione memoria e correzioi sui caricamenti" & vbCrLf
         strInfodiUpdate &= "20261121 ottimizzazione report dei processi, correzioni di label varie, ripristino ordinamento su descrizione colonne dipendenti" & vbCrLf
         strInfodiUpdate &= "20261127 aggiunta codice a github" & vbCrLf
-        strInfodiUpdate &= "20261201 creazione prima bozza per schedulazione"
+        strInfodiUpdate &= "20261201 creazione prima bozza per schedulazione" & vbCrLf
+        strInfodiUpdate &= "20261202 ricerca su schedulazione e correzione bug"
 
         Me.TextBoxDescription.AppendText(strInfodiUpdate) ''My.Application.Info.Description
         Timer1.Enabled = True

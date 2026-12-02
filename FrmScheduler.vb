@@ -1,5 +1,6 @@
 ﻿Option Strict On
 Option Explicit On
+Imports log4net.Repository.Hierarchy
 
 Public Class FrmScheduler
     Inherits FormPersistente
@@ -88,6 +89,126 @@ Public Class FrmScheduler
         TreeSchedulazioni.ContextMenuStrip = CmsScheduler
 
     End Sub
+    Private Sub CercaSchedulazioni(
+    testoRicerca As String)
+
+        If String.IsNullOrWhiteSpace(
+        testoRicerca) Then
+
+            Exit Sub
+
+        End If
+
+        Dim dt As New DataTable
+
+        dt.Columns.Add("Tipo")
+        dt.Columns.Add("CodicePiano")
+        dt.Columns.Add("CodiceFase")
+        dt.Columns.Add("Descrizione")
+        dt.Columns.Add("Referente")
+        dt.Columns.Add("Progetto")
+        dt.Columns.Add("Schedule")
+        dt.Columns.Add("Orario")
+        dt.Columns.Add("Stato")
+
+        Dim ricerca =
+        testoRicerca.ToUpperInvariant()
+
+        For Each piano In ModScheduler.Scheduler.Piani
+
+            If ContieneTestoPiano(
+            piano,
+            ricerca) Then
+
+                dt.Rows.Add(
+                "PIANO",
+                piano.CodicePiano,
+                "",
+                piano.DescrizionePiano,
+                piano.Referente,
+                piano.Progetto,
+                piano.Schedule,
+                piano.Orario,
+                piano.Stato.ToString())
+
+            End If
+
+            For Each fase In piano.Fasi
+
+                If ContieneTestoFase(
+                fase,
+                ricerca) Then
+
+                    dt.Rows.Add(
+                    "FASE",
+                    fase.CodicePiano,
+                    fase.CodiceFase,
+                    fase.Descrizione,
+                    "",
+                    "",
+                    "",
+                    "",
+                    fase.Stato.ToString())
+
+                End If
+
+            Next
+
+        Next
+
+        'Dim frm As New frmSearchSched
+
+
+        frmSearchSched.DataGridSched.DataSource = dt
+
+
+        frmSearchSched.MdiParent = MDIParent1
+        frmSearchSched.Visible = True
+
+
+
+
+    End Sub
+
+    Private Function ContieneTestoPiano(
+    piano As ClassPiano,
+    testo As String) As Boolean
+
+        Dim foundPiano As Boolean
+
+        foundPiano = piano.CodicePiano.ToUpper().Contains(testo) OrElse
+        piano.Referente.ToUpper().Contains(testo) OrElse
+        piano.DescrizionePiano.ToUpper().Contains(testo) OrElse
+        piano.Schedule.ToUpper().Contains(testo) OrElse
+        piano.Orario.ToUpper().Contains(testo) OrElse
+        piano.Progetto.ToUpper().Contains(testo) OrElse
+        piano.Stato.ToString().ToUpper().Contains(testo)
+
+        Return foundPiano
+    End Function
+
+    Private Function ContieneTestoFase(
+    fase As ClassFase,
+    testo As String) As Boolean
+
+        Dim foundFase As Boolean
+
+        foundFase = fase.CodicePiano.ToUpper().Contains(testo) OrElse
+        fase.CodiceFase.ToUpper().Contains(testo) OrElse
+        fase.FasePrec.ToUpper().Contains(testo) OrElse
+        fase.Descrizione.ToUpper().Contains(testo) OrElse
+        fase.Stato.ToString().ToUpper().Contains(testo)
+
+        Return foundFase
+
+    End Function
+
+    Private Sub txtRicerca_Leave(sender As Object, e As EventArgs) Handles txtRicerca.Leave
+
+
+    End Sub
+
+
 
 
     Private Sub TreeSchedulazioni_MouseDown(
@@ -337,6 +458,7 @@ Public Class FrmScheduler
             For Each piano As ClassPiano In _scheduler.Piani
 
                 Dim nodoPiano As New TreeNode With {
+                    .Name = piano.CodicePiano,
                     .Text = piano.CodicePiano &
                            " - " &
                            piano.DescrizionePiano,
@@ -360,6 +482,7 @@ Public Class FrmScheduler
                 For Each fase As ClassFase In piano.Fasi
 
                     Dim nodoFase As New TreeNode With {
+                        .Name = fase.CodiceFase,
                         .Text = fase.CodiceFase &
                                " - " &
                                fase.Descrizione,
@@ -704,6 +827,23 @@ Public Class FrmScheduler
         End Using
 
     End Sub
+
+    Private Sub txtRicerca_KeyDown(sender As Object, e As KeyEventArgs) Handles txtRicerca.KeyDown
+        Try
+
+
+            If e.KeyCode = Keys.Enter Or e.KeyCode = Keys.Tab Then
+                CercaSchedulazioni(txtRicerca.Text.Trim())
+            End If
+        Catch ex As Exception
+            FrmTree.logger.Error("frmscheduler.txtricerca_KeyDown() - " & ex.Message)
+        End Try
+    End Sub
+
+
+
+
+
 
 #End Region
 

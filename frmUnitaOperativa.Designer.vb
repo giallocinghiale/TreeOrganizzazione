@@ -67,7 +67,7 @@ Partial Class FrmUnitaOperativa
         Me.CopyToolStripMenuItem.Size = New System.Drawing.Size(194, 24)
         Me.CopyToolStripMenuItem.Text = "Copia Selezione..."
         '
-        'frmUnitaOperativa
+        'FrmUnitaOperativa
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font

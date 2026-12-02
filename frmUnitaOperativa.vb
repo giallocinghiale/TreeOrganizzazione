@@ -51,4 +51,8 @@
         'Me.Left = FrmTree.Left + FrmTree.Width + 10
         'Me.Top = MDIParent1.Height - Me.Height - 100
     End Sub
+
+    Private Sub DataGridView2_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView2.CellContentClick
+
+    End Sub
 End Class

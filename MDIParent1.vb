@@ -358,9 +358,9 @@ Public Class MDIParent1
             End If
 
 
-            ''If Command.ToUpper.Trim = "/NOTIFY" Then
-            Call RiduciANotify()
-            ''End If
+            If Environment.GetCommandLineArgs()(0) = "/NOTIFY" Then
+                Call RiduciANotify()
+            End If
 
             NascondiMenuinutili()
             'richiama il caricamento delle immagini
