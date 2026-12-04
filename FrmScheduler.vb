@@ -463,10 +463,8 @@ Public Class FrmScheduler
 
                 Dim nodoPiano As New TreeNode With {
                     .Name = piano.CodicePiano,
-                    .Text = piano.CodicePiano &
-                           " - " &
-                           piano.DescrizionePiano,
-                    .Tag = piano
+                    .Text = piano.CodicePiano,
+                .Tag = piano
                 }
 
                 If piano.Stato = Enumerazioni.CANCELLATO Then
@@ -487,9 +485,7 @@ Public Class FrmScheduler
 
                     Dim nodoFase As New TreeNode With {
                         .Name = fase.CodiceFase,
-                        .Text = fase.CodiceFase &
-                               " - " &
-                               fase.Descrizione,
+                        .Text = fase.CodiceFase,
                         .Tag = fase
                     }
 
@@ -511,7 +507,7 @@ Public Class FrmScheduler
 
             Next
 
-            TreeSchedulazioni.ExpandAll()
+            TreeSchedulazioni.CollapseAll()
 
         Finally
 
