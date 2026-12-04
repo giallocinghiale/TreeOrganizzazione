@@ -35,6 +35,9 @@ Public Class FrmPiano
 
         End If
 
+        If Piano.Note <> "" Then
+            txtNote.text = Piano.Note
+        End If
     End Sub
 
     Private Sub btnOK_Click(
@@ -75,6 +78,8 @@ Public Class FrmPiano
         Piano.Progetto =
             txtProgetto.Text.Trim
 
+        Piano.Note = txtNote.Text
+
         DialogResult = DialogResult.OK
 
         Close()
@@ -91,4 +96,11 @@ Public Class FrmPiano
 
     End Sub
 
+    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles lblNote.Click
+
+    End Sub
+
+    Private Sub TextBox1_TextChanged(sender As Object, e As EventArgs) Handles txtNote.TextChanged
+
+    End Sub
 End Class

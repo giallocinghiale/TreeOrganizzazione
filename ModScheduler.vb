@@ -113,7 +113,8 @@ Public Module ModScheduler
         descrizionePiano As String,
         schedule As String,
         orario As String,
-        progetto As String) As ClassPiano
+        progetto As String,
+        note As String) As ClassPiano
 
         If TrovaPiano(codicePiano) IsNot Nothing Then
 
@@ -129,7 +130,8 @@ Public Module ModScheduler
             .Schedule = schedule,
             .Orario = orario,
             .Progetto = progetto,
-            .CreatoDa = Environment.UserName,
+            .Note = note,
+        .CreatoDa = Environment.UserName,
             .DataCreazione = Now,
             .DataUltimaModifica = Now,
             .Stato = Enumerazioni.ATTIVO

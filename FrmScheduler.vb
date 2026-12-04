@@ -110,6 +110,7 @@ Public Class FrmScheduler
         dt.Columns.Add("Schedule")
         dt.Columns.Add("Orario")
         dt.Columns.Add("Stato")
+        dt.Columns.Add("Note")
 
         Dim ricerca =
         testoRicerca.ToUpperInvariant()
@@ -129,7 +130,8 @@ Public Class FrmScheduler
                 piano.Progetto,
                 piano.Schedule,
                 piano.Orario,
-                piano.Stato.ToString())
+                piano.Stato.ToString(),
+                piano.Note)
 
             End If
 
@@ -148,7 +150,7 @@ Public Class FrmScheduler
                     "",
                     "",
                     "",
-                    fase.Stato.ToString())
+                    fase.Stato.ToString(), "")
 
                 End If
 
@@ -277,12 +279,12 @@ Public Class FrmScheduler
                 Dim p = frm.Piano
 
                 ModScheduler.NuovoPiano(
-                p.CodicePiano,
+                p.CodicePiano.ToUpper,
                 p.Referente,
                 p.DescrizionePiano,
                 p.Schedule,
                 p.Orario,
-                p.Progetto)
+                p.Progetto, p.Note)
 
                 RefreshScheduler()
 
@@ -345,6 +347,8 @@ Public Class FrmScheduler
 
                 piano.Progetto =
                 frm.Piano.Progetto
+
+                piano.Note = frm.Piano.Note
 
                 ModScheduler.ModificaPiano(
                 piano)
@@ -633,6 +637,10 @@ Public Class FrmScheduler
             piano.Stato.ToString)
 
         dgvDettaglio.Rows.Add(
+            "Note",
+            piano.Note.ToString)
+
+        dgvDettaglio.Rows.Add(
             "Creato Da",
             piano.CreatoDa)
 
@@ -731,7 +739,8 @@ Public Class FrmScheduler
         descrizione As String,
         schedule As String,
         orario As String,
-        progetto As String)
+        progetto As String,
+        note As String)
 
         ModScheduler.NuovoPiano(
             codice,
@@ -739,7 +748,8 @@ Public Class FrmScheduler
             descrizione,
             schedule,
             orario,
-            progetto)
+            progetto,
+            note)
 
         RefreshScheduler()
 
@@ -779,9 +789,9 @@ Public Class FrmScheduler
             If frm.ShowDialog() = DialogResult.OK Then
 
                 ModScheduler.NuovaFase(
-                piano.CodicePiano,
-                frm.Fase.CodiceFase,
-                frm.Fase.FasePrec,
+                piano.CodicePiano.ToUpper,
+                frm.Fase.CodiceFase.ToUpper,
+                frm.Fase.FasePrec.ToUpper,
                 frm.Fase.Descrizione)
 
                 RefreshScheduler()
@@ -812,7 +822,7 @@ Public Class FrmScheduler
             If frm.ShowDialog() = DialogResult.OK Then
 
                 fase.FasePrec =
-                    frm.Fase.FasePrec
+                    frm.Fase.FasePrec.ToUpper
 
                 fase.Descrizione =
                     frm.Fase.Descrizione

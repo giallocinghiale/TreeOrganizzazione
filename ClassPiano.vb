@@ -22,6 +22,9 @@ Public Class ClassPiano
     Public Property Progetto As String = ""
 
     <XmlElement>
+    Public Property Note As String = ""
+
+    <XmlElement>
     Public Property Stato As Enumerazioni =
         Enumerazioni.ATTIVO
 
