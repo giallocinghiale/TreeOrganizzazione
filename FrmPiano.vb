@@ -2,7 +2,7 @@
 Option Explicit On
 
 Public Class FrmPiano
-
+    Inherits FormPersistente
     Public Property Piano As ClassPiano
 
     Private Sub FrmPiano_Load(

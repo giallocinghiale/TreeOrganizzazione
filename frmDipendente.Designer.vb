@@ -57,18 +57,18 @@ Partial Class FrmDipendente
         Me.ContextMenuStrip2.ImageScalingSize = New System.Drawing.Size(20, 20)
         Me.ContextMenuStrip2.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CopyToolStripMenuItem, Me.EstraiListaInExcelToolStripMenuItem})
         Me.ContextMenuStrip2.Name = "ContextMenuStrip2"
-        Me.ContextMenuStrip2.Size = New System.Drawing.Size(200, 52)
+        Me.ContextMenuStrip2.Size = New System.Drawing.Size(169, 48)
         '
         'CopyToolStripMenuItem
         '
         Me.CopyToolStripMenuItem.Name = "CopyToolStripMenuItem"
-        Me.CopyToolStripMenuItem.Size = New System.Drawing.Size(199, 24)
+        Me.CopyToolStripMenuItem.Size = New System.Drawing.Size(168, 22)
         Me.CopyToolStripMenuItem.Text = "Copia Selezione..."
         '
         'EstraiListaInExcelToolStripMenuItem
         '
         Me.EstraiListaInExcelToolStripMenuItem.Name = "EstraiListaInExcelToolStripMenuItem"
-        Me.EstraiListaInExcelToolStripMenuItem.Size = New System.Drawing.Size(199, 24)
+        Me.EstraiListaInExcelToolStripMenuItem.Size = New System.Drawing.Size(168, 22)
         Me.EstraiListaInExcelToolStripMenuItem.Text = "Estrai lista in Excel"
         '
         'FrmDipendente

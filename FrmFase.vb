@@ -2,7 +2,7 @@
 Option Explicit On
 
 Public Class FrmFase
-
+    Inherits FormPersistente
     Public Property Fase As ClassFase
 
     Private Sub FrmFase_Load(

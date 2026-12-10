@@ -46,7 +46,7 @@ Partial Class frmSearchSched
         Me.ClientSize = New System.Drawing.Size(1224, 452)
         Me.Controls.Add(Me.DataGridSched)
         Me.Name = "frmSearchSched"
-        Me.Text = "Form2"
+        Me.Text = "Filtro  Piani/Fasi"
         CType(Me.DataGridSched, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 

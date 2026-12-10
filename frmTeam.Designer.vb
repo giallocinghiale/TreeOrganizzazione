@@ -59,12 +59,12 @@ Partial Class frmTeam
         Me.ContextMenuStrip2.ImageScalingSize = New System.Drawing.Size(20, 20)
         Me.ContextMenuStrip2.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CopyToolStripMenuItem})
         Me.ContextMenuStrip2.Name = "ContextMenuStrip2"
-        Me.ContextMenuStrip2.Size = New System.Drawing.Size(195, 28)
+        Me.ContextMenuStrip2.Size = New System.Drawing.Size(167, 26)
         '
         'CopyToolStripMenuItem
         '
         Me.CopyToolStripMenuItem.Name = "CopyToolStripMenuItem"
-        Me.CopyToolStripMenuItem.Size = New System.Drawing.Size(194, 24)
+        Me.CopyToolStripMenuItem.Size = New System.Drawing.Size(166, 22)
         Me.CopyToolStripMenuItem.Text = "Copia Selezione..."
         '
         'frmTeam
