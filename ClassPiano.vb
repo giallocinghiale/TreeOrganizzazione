@@ -1,5 +1,7 @@
 ﻿Imports System.Xml.Serialization
-
+''' <summary>
+''' descrive un piano di lavoro e le fasi associate al piano
+''' </summary>
 <Serializable>
 Public Class ClassPiano
 
@@ -43,7 +45,10 @@ Public Class ClassPiano
     <XmlArray("Fasi")>
     <XmlArrayItem("Fase")>
     Public Property Fasi As New List(Of ClassFase)
-
+    ''' <summary>
+    ''' Cancella il piano di lavoro impostando lo stato a CANCELLATO e aggiornando i campi ModificatoDa e DataUltimaModifica
+    ''' </summary>
+    ''' <param name="utente"></param>
     Public Sub Cancella(
         utente As String)
 
@@ -54,7 +59,10 @@ Public Class ClassPiano
         DataUltimaModifica = Now
 
     End Sub
-
+    ''' <summary>
+    ''' Ripristina il piano di lavoro impostando lo stato a ATTIVO e aggiornando i campi ModificatoDa e DataUltimaModifica
+    ''' </summary>
+    ''' <param name="utente"></param>
     Public Sub Ripristina(
         utente As String)
 

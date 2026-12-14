@@ -16,7 +16,7 @@ Public Class FrmTree
 
     Public Shared logger As log4net.ILog
 
-    Public Sql As ClsSQL
+    'Public Sql As ClsSQL
     Private strDirectory As String
     Private ReadOnly aFile As String()
 

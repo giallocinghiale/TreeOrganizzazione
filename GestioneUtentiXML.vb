@@ -14,21 +14,21 @@ Public Class GestioneUtentiXML
 
         ' Se il file non esiste oppure è vuoto lo crea
         If Not File.Exists(nomeFile) OrElse New FileInfo(nomeFile).Length = 0 Then
-
+            'crea un nuovo documento XML con la dichiarazione XML e il nodo radice "Utenti"
             Dim dichiarazione As XmlDeclaration
             dichiarazione = doc.CreateXmlDeclaration("1.0", "utf-8", Nothing)
-
+            'aggiunge la dichiarazione XML al documento
             doc.AppendChild(dichiarazione)
-
+            'crea il nodo radice "Utenti" e lo aggiunge al documento
             Dim root As XmlElement
             root = doc.CreateElement("Utenti")
-
+            'aggiunge il nodo radice al documento
             doc.AppendChild(root)
 
         Else
-
+            'carica il documento XML esistente dal file
             doc.Load(nomeFile)
-
+            'se il documento non ha un nodo radice, crea il nodo radice "Utenti"
             If doc.DocumentElement Is Nothing Then
                 Dim root As XmlElement
                 root = doc.CreateElement("Utenti")
@@ -38,11 +38,11 @@ Public Class GestioneUtentiXML
         End If
 
         Dim nodoUtente As XmlNode = Nothing
-
+        'per ogni nodo "Utente" nel documento XML, confronta il nome dell'utente con quello passato come parametro.
         For Each nodo As XmlNode In doc.DocumentElement.SelectNodes("Utente")
 
             Dim nomeNodo As XmlNode = nodo.SelectSingleNode("NomeUtente")
-
+            'se il nodo "NomeUtente" esiste, confronta il suo valore con il nome dell'utente passato come parametro.
             If nomeNodo IsNot Nothing Then
 
                 If String.Compare(nomeNodo.InnerText.Trim,
@@ -66,6 +66,7 @@ Public Class GestioneUtentiXML
 
         End If
 
+        ' Aggiorna i valori dei nodi dell'utente con i dati forniti. Se un nodo non esiste, lo crea.
         ImpostaValoreNodo(doc, nodoUtente, "NomeUtente", utente.NomeUtente)
         ImpostaValoreNodo(doc, nodoUtente, "DominioUtente", utente.DominioUtente)
         ImpostaValoreNodo(doc, nodoUtente, "NomePC", utente.NomePC)
@@ -89,9 +90,9 @@ Public Class GestioneUtentiXML
                                          ByVal valore As String)
 
         Dim nodo As XmlNode
-
+        'cerca il nodo con il nome specificato all'interno del nodo padre
         nodo = parent.SelectSingleNode(nomeNodo)
-
+        'se il nodo non esiste, lo crea e lo aggiunge al nodo padre
         If nodo Is Nothing Then
 
             nodo = doc.CreateElement(nomeNodo)

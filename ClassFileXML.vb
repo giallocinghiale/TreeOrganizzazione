@@ -110,11 +110,12 @@ Public Class ClassFileXML
             LastWriteTime = fileInfo.LastWriteTime
             FileSize = fileInfo.Length
         Else
+            'se non esiste il file remoto, imposta valori di default per la data di modifica e la dimensione
             LastWriteTime = DateTime.MinValue
             FileSize = 0
         End If
 
-
+        ''se esiste il file locale, aggiorna le proprietà correlate, altrimenti imposta valori di default
         FileLocalExists = File.Exists(PercorsoCompletoLocalFilename)
         If FileLocalExists Then
             Dim filelocalInfo As New FileInfo(PercorsoCompletoLocalFilename)

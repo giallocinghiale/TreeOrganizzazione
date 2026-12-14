@@ -49,7 +49,7 @@ Public Class ClassNodoTeam
 
 
 
-    Public Property organizationalUnitId() As String
+    Public Property OrganizationalUnitId() As String
         Get
             Return _organizationalUnitId
         End Get
@@ -77,7 +77,7 @@ Public Class ClassNodoTeam
     End Property
 
 
-    Public Property uopdescri() As String
+    Public Property Uopdescri() As String
         Get
             Return _uopdescri
         End Get

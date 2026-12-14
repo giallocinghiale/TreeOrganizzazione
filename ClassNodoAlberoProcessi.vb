@@ -45,11 +45,13 @@ Public Class ClassNodoAlberoProcessi
     ''' <returns></returns>
     Public ReadOnly Property TipoNodo As TipoNodoProcesso
         Get
-
+            'se il codice dell'albero dei processi è vuoto o contiene solo spazi bianchi, restituisce Sconosciuto
             If String.IsNullOrWhiteSpace(_Id_Albero_Processi_Cd) Then
                 Return TipoNodoProcesso.Sconosciuto
             End If
 
+            'altrimenti in base al numero di parti separate da underscore nel codice dell'albero dei processi,
+            'determina il tipo di nodo
             Select Case _Id_Albero_Processi_Cd.Split("_"c).Length
 
                 Case 1
@@ -82,7 +84,7 @@ Public Class ClassNodoAlberoProcessi
     ''' <returns></returns>
     Public ReadOnly Property DescrizioneNodo As String
         Get
-
+            'in base al tipo di nodo, restituisce la descrizione corrispondente
             Select Case TipoNodo
 
                 Case TipoNodoProcesso.Area
@@ -107,6 +109,10 @@ Public Class ClassNodoAlberoProcessi
 
         End Get
     End Property
+    ''' <summary>
+    ''' ritorna la descrizione del tipo di nodo dell'albero dei processi come stringa.
+    ''' </summary>
+    ''' <returns></returns>
     Public ReadOnly Property TipoNodoDescrizione As String
         Get
             Return TipoNodo.ToString()
@@ -184,7 +190,10 @@ Public Class ClassNodoAlberoProcessi
         _Sottoprocesso_Ds = Sottoprocesso_Ds
 
     End Sub
-
+    ''' <summary>
+    ''' ambito di appartenenza del nodo dell'albero dei processi, rappresentato da un codice stringa.
+    ''' </summary>
+    ''' <returns></returns>
     Public Property Ambito_Cd As String
         Get
             Return _Ambito_Cd

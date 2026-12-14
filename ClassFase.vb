@@ -1,5 +1,7 @@
 ﻿Imports System.Xml.Serialization
-
+''' <summary>
+''' definisce una fase di un piano di lavoro e le informazioni associate alla fase
+''' </summary>
 <Serializable>
 Public Class ClassFase
 
@@ -32,7 +34,10 @@ Public Class ClassFase
 
     <XmlElement>
     Public Property DataUltimaModifica As Date = Now
-
+    ''' <summary>
+    ''' cancella la fase impostando lo stato a CANCELLATO e aggiornando i campi ModificatoDa e DataUltimaModifica
+    ''' </summary>
+    ''' <param name="utente"></param>
     Public Sub Cancella(
         utente As String)
 
@@ -43,7 +48,10 @@ Public Class ClassFase
         DataUltimaModifica = Now
 
     End Sub
-
+    ''' <summary>
+    ''' cancella la fase impostando lo stato a ATTIVO e aggiornando i campi ModificatoDa e DataUltimaModifica
+    ''' </summary>
+    ''' <param name="utente"></param>
     Public Sub Ripristina(
         utente As String)
 

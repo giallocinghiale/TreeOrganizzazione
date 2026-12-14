@@ -12,7 +12,9 @@ Public Class FormSettings
     Public Property WindowState As FormWindowState
 
 End Class
-
+''' <summary>
+''' classe base per form persistenti, che salvano e ripristinano automaticamente le impostazioni di posizione e dimensione in un file JSON nella cartella di configurazione dell'applicazione
+''' </summary>
 Public Class FormPersistente
     Inherits Form
 
@@ -20,13 +22,19 @@ Public Class FormPersistente
     Private Shared _handlerRegistrato As Boolean
 
     Private _impostazioniCaricate As Boolean
-
+    ''' <summary>
+    ''' è in esecuzione in modalità design-time (Visual Studio) o runtime (applicazione compilata)
+    ''' </summary>
+    ''' <returns></returns>
     Private Shared Function IsDesignTime() As Boolean
 
         Return LicenseManager.UsageMode = LicenseUsageMode.Designtime
 
     End Function
-
+    ''' <summary>
+    ''' nuovo costruttore che registra il form nella lista dei form persistenti 
+    ''' e aggiunge l'handler per l'evento ApplicationExit se non già registrato
+    ''' </summary>
     Public Sub New()
 
         MyBase.New()
@@ -49,7 +57,10 @@ Public Class FormPersistente
         End SyncLock
 
     End Sub
-
+    ''' <summary>
+    ''' configurazione della cartella di salvataggio dei file di configurazione, che si trova in %AppData%\TreeOrg
+    ''' </summary>
+    ''' <returns></returns>
     Private Shared ReadOnly Property ConfigFolder As String
 
         Get
@@ -62,7 +73,11 @@ Public Class FormPersistente
         End Get
 
     End Property
-
+    ''' <summary>
+    ''' recupera il percorso completo del file di configurazione per il form corrente,
+    ''' che si trova in %AppData%\TreeOrg\NomeForm.json
+    ''' </summary>
+    ''' <returns></returns>
     Private ReadOnly Property ConfigFile As String
 
         Get
@@ -74,7 +89,10 @@ Public Class FormPersistente
         End Get
 
     End Property
-
+    ''' <summary>
+    ''' in onload del form, ripristina le impostazioni salvate in precedenza
+    ''' </summary>
+    ''' <param name="e"></param>
     Protected Overrides Sub OnLoad(e As EventArgs)
 
         MyBase.OnLoad(e)
@@ -87,6 +105,10 @@ Public Class FormPersistente
 
     End Sub
 
+    ''' <summary>
+    ''' sulla chiusura del form, salva le impostazioni correnti
+    ''' </summary>
+    ''' <param name="e"></param>
     Protected Overrides Sub OnFormClosing(
         e As FormClosingEventArgs)
 
@@ -100,6 +122,10 @@ Public Class FormPersistente
 
     End Sub
 
+    ''' <summary>
+    ''' in dispose, rimuove il form dalla lista dei form persistenti
+    ''' </summary>
+    ''' <param name="disposing"></param>
     Protected Overrides Sub Dispose(
         disposing As Boolean)
 
@@ -117,6 +143,11 @@ Public Class FormPersistente
 
     End Sub
 
+    ''' <summary>
+    ''' in uscita dell'applicazione, salva le impostazioni di tutti i form persistenti ancora aperti
+    ''' </summary>
+    ''' <param name="sender"></param>
+    ''' <param name="e"></param>
     Private Shared Sub OnApplicationExit(
         sender As Object,
         e As EventArgs)
@@ -137,7 +168,9 @@ Public Class FormPersistente
         End SyncLock
 
     End Sub
-
+    ''' <summary>
+    ''' salva le impostazioni correnti del form in un file JSON nella cartella di configurazione
+    ''' </summary>
     Protected Friend Sub SalvaImpostazioni()
 
         If IsDesignTime() Then Exit Sub
@@ -188,6 +221,10 @@ Public Class FormPersistente
 
     End Sub
 
+    ''' <summary>
+    ''' ripristina le impostazioni salvate del form da un file JSON nella cartella di configurazione,
+    ''' se il file esiste e le impostazioni sono valide
+    ''' </summary>
     Private Sub RipristinaImpostazioni()
 
         If IsDesignTime() Then Exit Sub

@@ -31,7 +31,7 @@ Public Class MDIParent1
     Public filePC As ClassFileXML
     Public fileSchedulazioni As ClassFileXML
 
-    Public lConnessioneDB As New List(Of ConnessioneDB)
+    'Public lConnessioneDB As New List(Of ConnessioneDB)
     Public intDBScelto As Integer
 
     ' Form instances

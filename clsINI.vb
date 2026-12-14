@@ -13,7 +13,10 @@ Public Class ClsINI
 
 #Region "Proprietà"
 
-
+    ''' <summary>
+    ''' nome del file INI da leggere o scrivere
+    ''' </summary>
+    ''' <returns></returns>
     Public Property NomeFileIni() As String
         Get
             'ritorna il nome del File Ini

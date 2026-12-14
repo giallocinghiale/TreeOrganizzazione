@@ -168,9 +168,11 @@ Module ModCaricamento
 
             DataInizioCaricaXML = Now
             Call CaricaDocDaXML()
+
             Call CaricaDizionarioUnitaOperativaDaDocXML()
             Call CaricaDizionarioDipendentiDaDocXML()
             Call CaricaDizionarioAlberoProcessiDaDocXML()
+
             Call ProcessaDizionari()
 
 
@@ -347,7 +349,7 @@ Module ModCaricamento
                                 Dim DescrizioneTeam = values(1)
                                 'Debug.Print(kvp.Key & " " & CodiceTeam & " " & DescrizioneTeam)
                                 ' Verifica se il nodo esiste già nella lista
-                                Dim esisteGia = lNodoTeams.Any(Function(a) a.CodiceTeam = CodiceTeam And a.DescrizioneTeam = DescrizioneTeam And a.organizationalUnitId = kvp.Key)
+                                Dim esisteGia = lNodoTeams.Any(Function(a) a.CodiceTeam = CodiceTeam And a.DescrizioneTeam = DescrizioneTeam And a.OrganizationalUnitId = kvp.Key)
                                 'Debug.Print("Verifica per" & kvp.Key & " " & CodiceTeam & " " & DescrizioneTeam)
                                 If Not esisteGia Then
                                     'estrae la descrizione della uop dalla lista relativa 
