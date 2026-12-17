@@ -86,6 +86,7 @@
         strInfodiUpdate &= "20261201 creazione prima bozza per schedulazione" & vbCrLf
         strInfodiUpdate &= "20261202 ricerca su schedulazione e correzione bug" & vbCrLf
         strInfodiUpdate &= "20261204 aggiunta campo note a definizione della classe piano e toupper per tutti i codici Fase e Piano"
+        strInfodiUpdate &= "20261217 aggiunta separazione piani per progetti"
 
         Me.TextBoxDescription.AppendText(strInfodiUpdate) ''My.Application.Info.Description
         Timer1.Enabled = True

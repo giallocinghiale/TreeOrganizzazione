@@ -10,10 +10,11 @@ Public Class frmFileInfo
     Private Sub AggiungiFileAlDataGridView(file As ClassFileXML)
         Try
 
-
+            ' Aggiungi una nuova riga al DataGridView con le informazioni del file
             If file IsNot Nothing Then
                 DataGridView1.Rows.Add(file.Descrizione, file.FileName, file.LastWriteTime.ToString("dd/MM/yyyy HH:mm:ss"), file.FileSizeKB, file.TempoLoad, file.Nrecord)
             Else
+                'altrimenti logga l'errore e mostra un messaggio di errore
                 FrmTree.logger.Error("AggiungiFileAlDataGridView() oggetto del file richiesto isnull")
                 MsgBox("Non é stato caricato alcun file")
             End If
@@ -27,7 +28,7 @@ Public Class frmFileInfo
     ''' </summary>
     Private Sub InizializzaDataGridView()
         Try
-            ' Imposta le colonne del DataGridView
+            ' Imposta le colonne con relative intestazioni del DataGridView
             With DataGridView1.Columns
                 .Add("Tipo", "Tipologia dei dati")
                 .Add("FilePath", "Percorso del File")
@@ -64,11 +65,14 @@ Public Class frmFileInfo
         End Try
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+
+
+    ''' <summary>
+    ''' chiude il form al click del tasto chiudi
+    ''' </summary>
+    ''' <param name="sender"></param>
+    ''' <param name="e"></param>
+    Private Sub BtnChiudi_Click(sender As Object, e As EventArgs) Handles BtnChiudi.Click
         Me.Visible = False
-    End Sub
-
-    Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellContentClick
-
     End Sub
 End Class

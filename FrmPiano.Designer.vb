@@ -37,7 +37,8 @@ Partial Class FrmPiano
         Me.txtDescrizionePiano = New System.Windows.Forms.TextBox()
         Me.cmbSchedule = New System.Windows.Forms.ComboBox()
         Me.txtOrario = New System.Windows.Forms.TextBox()
-        Me.txtProgetto = New System.Windows.Forms.TextBox()
+        'Me.txtProgetto = New System.Windows.Forms.TextBox()
+        Me.cmbProgetto = New System.Windows.Forms.ComboBox()
         Me.btnOK = New System.Windows.Forms.Button()
         Me.btnAnnulla = New System.Windows.Forms.Button()
         Me.txtNote = New System.Windows.Forms.TextBox()
@@ -136,12 +137,37 @@ Partial Class FrmPiano
         Me.txtOrario.Size = New System.Drawing.Size(80, 22)
         Me.txtOrario.TabIndex = 9
         '
-        'txtProgetto
+        ''txtProgetto
+        ''
+        'Me.txtProgetto.Location = New System.Drawing.Point(20, 265)
+        'Me.txtProgetto.Name = "txtProgetto"
+        'Me.txtProgetto.Size = New System.Drawing.Size(600, 22)
+        'Me.txtProgetto.TabIndex = 11
         '
-        Me.txtProgetto.Location = New System.Drawing.Point(20, 265)
-        Me.txtProgetto.Name = "txtProgetto"
-        Me.txtProgetto.Size = New System.Drawing.Size(600, 22)
-        Me.txtProgetto.TabIndex = 11
+        ' cmbProgetto
+        '
+        Me.cmbProgetto.FormattingEnabled = True
+
+        Me.cmbProgetto.DropDownStyle =
+    System.Windows.Forms.ComboBoxStyle.DropDown
+
+        Me.cmbProgetto.AutoCompleteMode =
+    System.Windows.Forms.AutoCompleteMode.SuggestAppend
+
+        Me.cmbProgetto.AutoCompleteSource =
+    System.Windows.Forms.AutoCompleteSource.ListItems
+
+        Me.cmbProgetto.Location =
+    New System.Drawing.Point(20, 265)
+
+        Me.cmbProgetto.Name = "cmbProgetto"
+
+        Me.cmbProgetto.Size =
+    New System.Drawing.Size(600, 24)
+
+        Me.cmbProgetto.TabIndex = 11
+
+
         '
         'btnOK
         '
@@ -189,7 +215,8 @@ Partial Class FrmPiano
         Me.Controls.Add(Me.lblNote)
         Me.Controls.Add(Me.btnAnnulla)
         Me.Controls.Add(Me.btnOK)
-        Me.Controls.Add(Me.txtProgetto)
+        'Me.Controls.Add(Me.txtProgetto)
+        Me.Controls.Add(Me.cmbProgetto)
         Me.Controls.Add(Me.lblProgetto)
         Me.Controls.Add(Me.txtOrario)
         Me.Controls.Add(Me.lblOrario)
@@ -224,8 +251,7 @@ Partial Class FrmPiano
     Friend WithEvents txtDescrizionePiano As TextBox
     Friend WithEvents cmbSchedule As ComboBox
     Friend WithEvents txtOrario As TextBox
-    Friend WithEvents txtProgetto As TextBox
-
+    Friend WithEvents cmbProgetto As ComboBox
     Friend WithEvents btnOK As Button
     Friend WithEvents btnAnnulla As Button
     Friend WithEvents txtNote As TextBox

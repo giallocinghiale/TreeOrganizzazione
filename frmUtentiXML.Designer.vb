@@ -24,7 +24,7 @@ Partial Class frmUtentiXML
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.BtnChiudi = New System.Windows.Forms.Button()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -46,15 +46,15 @@ Partial Class frmUtentiXML
         Me.DataGridView1.Size = New System.Drawing.Size(774, 388)
         Me.DataGridView1.TabIndex = 1
         '
-        'Button1
+        'BtnChiudi
         '
-        Me.Button1.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.Button1.Location = New System.Drawing.Point(13, 415)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(75, 23)
-        Me.Button1.TabIndex = 2
-        Me.Button1.Text = "Chiudi"
-        Me.Button1.UseVisualStyleBackColor = True
+        Me.BtnChiudi.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.BtnChiudi.Location = New System.Drawing.Point(13, 415)
+        Me.BtnChiudi.Name = "BtnChiudi"
+        Me.BtnChiudi.Size = New System.Drawing.Size(75, 23)
+        Me.BtnChiudi.TabIndex = 2
+        Me.BtnChiudi.Text = "Chiudi"
+        Me.BtnChiudi.UseVisualStyleBackColor = True
         '
         'frmUtentiXML
         '
@@ -62,7 +62,7 @@ Partial Class frmUtentiXML
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(800, 450)
         Me.ControlBox = False
-        Me.Controls.Add(Me.Button1)
+        Me.Controls.Add(Me.BtnChiudi)
         Me.Controls.Add(Me.DataGridView1)
         Me.Name = "frmUtentiXML"
         Me.Text = "Log Utenti"
@@ -72,5 +72,5 @@ Partial Class frmUtentiXML
     End Sub
 
     Friend WithEvents DataGridView1 As DataGridView
-    Friend WithEvents Button1 As Button
+    Friend WithEvents BtnChiudi As Button
 End Class

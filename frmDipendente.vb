@@ -22,6 +22,13 @@
             MsgBox("Errore durante ricerca dell'utente selezionato", vbCritical)
         End Try
     End Sub
+    ''' <summary>
+    ''' al click del tasto destro del mouse sulla griglia dei dipendenti mostra il menu contestuale 
+    ''' per copiare i dati selezionati
+    ''' </summary>
+    ''' <param name="sender"></param>
+    ''' <param name="e"></param>
+
 
     Private Sub CopyToolStripMenuItem_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles CopyToolStripMenuItem.Click
         If Me.DataGridView2.GetCellCount(
@@ -41,7 +48,9 @@
 
         End If
     End Sub
-
+    ''' <summary>
+    ''' esporta la griglia dei dipendenti in un file excel
+    ''' </summary>
     Private Sub ExportDataGridinExcel()
         'definisce le variabili per l'excel
         Dim oExcel As Excel.Application
@@ -64,10 +73,7 @@
             For Each column In DataGridView2.Columns
                 oSheet.Cells(1, column.Index + 1).Value = column.Name
             Next
-            'Export Header Name End
 
-
-            'Export Each Row Start
             For i As Integer = 0 To DataGridView2.Rows.Count - 1
                 Dim columnIndex As Integer = 0
                 Do Until columnIndex = columnsCount
@@ -89,16 +95,17 @@
         End Try
 
     End Sub
+    ''' <summary>
+    ''' lancia esecuzione export  lista dei dipendenti in excel
+    ''' </summary>
+    ''' <param name="sender"></param>
+    ''' <param name="e"></param>
     Private Sub EstraiListaInExcelToolStripMenuItem_Click(sender As System.Object, e As System.EventArgs) Handles EstraiListaInExcelToolStripMenuItem.Click
+        'estrae la lista dei dipendenti in excel
         Call ExportDataGridinExcel()
     End Sub
 
-    Private Sub FrmDipendente_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        'Me.Left = FrmTree.Left + FrmTree.Width + 10
-        'Me.Top = MDIParent1.Height - Me.Height - 100
-    End Sub
 
-    Private Sub DataGridView2_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView2.CellContentClick
 
-    End Sub
+
 End Class

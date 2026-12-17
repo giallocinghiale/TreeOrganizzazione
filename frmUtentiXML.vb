@@ -11,15 +11,17 @@ Public Class frmUtentiXML
     ''' <returns></returns>
     Public Function LeggiTuttiUtenti(ByVal nomeFile As String) As List(Of ClassUtente)
 
+        'crea una nuova lista di oggetti ClassUtente per memorizzare gli utenti letti dal file XML
         Dim lista As New List(Of ClassUtente)
-
+        'se il file XML non esiste, restituisce la lista vuota
         If Not File.Exists(nomeFile) Then
             Return lista
         End If
-
+        'crea un nuovo oggetto XmlDocument per caricare il file XML
         Dim doc As New XmlDocument()
         doc.Load(nomeFile)
-
+        'per ogni nodo "Utente" nel documento XML, crea un nuovo oggetto ClassUtente
+        'con i valori dei nodi figli e lo aggiunge alla lista
         For Each nodo As XmlNode In doc.DocumentElement.SelectNodes("Utente")
 
             Dim utente As New ClassUtente(
@@ -33,7 +35,7 @@ Public Class frmUtentiXML
             lista.Add(utente)
 
         Next
-
+        'ritorna la lista di oggetti ClassUtente letti dal file XML
         Return lista
 
     End Function
@@ -45,11 +47,11 @@ Public Class frmUtentiXML
     ''' <returns></returns>
     Private Function GetValoreNodo(ByVal parent As XmlNode,
                                       ByVal nomeNodo As String) As String
-
+        'creazione di un oggetto XmlNode per memorizzare il nodo figlio selezionato
         Dim nodo As XmlNode
-
+        'utilizzo del metodo SelectSingleNode per selezionare il nodo figlio con il nome specificato
         nodo = parent.SelectSingleNode(nomeNodo)
-
+        'se il nodo figlio esiste, restituisce il suo valore come stringa, altrimenti restituisce una stringa vuota
         If nodo Is Nothing Then
             Return ""
         Else
@@ -64,7 +66,7 @@ Public Class frmUtentiXML
     Private Sub CaricaUtentiInGriglia(ByVal nomeFile As String)
 
         Dim dt As New DataTable
-
+        'crea le colonne della tabella dati corrispondenti ai campi degli utenti
         dt.Columns.Add("NomeUtente")
         dt.Columns.Add("DominioUtente")
         dt.Columns.Add("NomePC")
@@ -72,8 +74,9 @@ Public Class frmUtentiXML
         dt.Columns.Add("MacAddress")
         dt.Columns.Add("DataUltimoLog")
 
+        'crea una lista di oggetti ClassUtente 
         Dim lista As List(Of ClassUtente)
-
+        'legge tutti gli utenti dal file XML e li assegna alla lista
         lista = LeggiTuttiUtenti(nomeFile)
 
         'scorre la lista di utenti e aggiunge ogni utente come una nuova riga nella tabella dati
@@ -90,11 +93,13 @@ Public Class frmUtentiXML
 
         Next
 
+        'restituisce la tabella dati come origine dati della griglia dati (DataGridView)
         DataGridView1.DataSource = dt
 
     End Sub
     ''' <summary>
-    ''' sul load del form, legge il percorso del file XML dal MDIParent1 e carica gli utenti in griglia. Gestisce eventuali eccezioni legate al file XML e mostra messaggi di errore appropriati.
+    ''' sul load del form, legge il percorso del file XML dal MDIParent1 e carica gli utenti in griglia. 
+    ''' Gestisce eventuali eccezioni legate al file XML e mostra messaggi di errore appropriati.
     ''' </summary>
     ''' <param name="sender"></param>
     ''' <param name="e"></param>
@@ -156,8 +161,12 @@ Public Class frmUtentiXML
         End Try
 
     End Sub
-
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    ''' <summary>
+    ''' chiude il form al click del tasto chiudi
+    ''' </summary>
+    ''' <param name="sender"></param>
+    ''' <param name="e"></param>
+    Private Sub BtnChiudi_Click(sender As Object, e As EventArgs) Handles BtnChiudi.Click
         Me.Visible = False
     End Sub
 End Class

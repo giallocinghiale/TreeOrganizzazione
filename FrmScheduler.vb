@@ -456,54 +456,104 @@ Public Class FrmScheduler
 
             TreeSchedulazioni.Nodes.Clear()
 
+            If _scheduler Is Nothing Then Exit Sub
+
+            Dim nodiProgetto As New Dictionary(Of String, TreeNode)(
+            StringComparer.OrdinalIgnoreCase)
+
             For Each piano As ClassPiano In _scheduler.Piani
 
-                Dim nodoPiano As New TreeNode With {
-                    .Name = piano.CodicePiano,
-                    .Text = piano.CodicePiano,
-                .Tag = piano
+                '---------------------------------------
+                ' 1. Individua il progetto
+                '---------------------------------------
+
+                Dim nomeProgetto As String =
+                If(piano.Progetto, "").Trim()
+
+                If nomeProgetto = "" Then
+                    nomeProgetto = "(Senza progetto)"
+                End If
+
+                Dim nodoProgetto As TreeNode = Nothing
+
+                '---------------------------------------
+                ' 2. Crea il nodo progetto se necessario
+                '---------------------------------------
+
+                If Not nodiProgetto.TryGetValue(
+                nomeProgetto,
+                nodoProgetto) Then
+
+                    nodoProgetto = New TreeNode With {
+                    .Name = "PROGETTO_" & nomeProgetto,
+                    .Text = nomeProgetto,
+                    .Tag = nomeProgetto
                 }
+
+                    nodiProgetto.Add(
+                    nomeProgetto,
+                    nodoProgetto)
+
+                    TreeSchedulazioni.Nodes.Add(
+                    nodoProgetto)
+
+                End If
+
+                '---------------------------------------
+                ' 3. Crea il nodo piano
+                '---------------------------------------
+
+                Dim nodoPiano As New TreeNode With {
+                .Name = piano.CodicePiano,
+                .Text = piano.CodicePiano &
+                        " - " &
+                        piano.DescrizionePiano,
+                .Tag = piano
+            }
 
                 If piano.Stato = Enumerazioni.CANCELLATO Then
 
                     nodoPiano.ForeColor = Color.Red
 
                     nodoPiano.NodeFont =
-                        New Font(
-                            TreeSchedulazioni.Font,
-                            FontStyle.Strikeout)
+                    New Font(
+                        TreeSchedulazioni.Font,
+                        FontStyle.Strikeout)
 
                 End If
 
-                TreeSchedulazioni.Nodes.Add(
-                    nodoPiano)
+                nodoProgetto.Nodes.Add(nodoPiano)
+
+                '---------------------------------------
+                ' 4. Crea i nodi fase
+                '---------------------------------------
 
                 For Each fase As ClassFase In piano.Fasi
 
                     Dim nodoFase As New TreeNode With {
-                        .Name = fase.CodiceFase,
-                        .Text = fase.CodiceFase,
-                        .Tag = fase
-                    }
+                    .Name = fase.CodiceFase,
+                    .Text = fase.CodiceFase &
+                            " - " &
+                            fase.Descrizione,
+                    .Tag = fase
+                }
 
                     If fase.Stato = Enumerazioni.CANCELLATO Then
 
                         nodoFase.ForeColor = Color.Red
 
                         nodoFase.NodeFont =
-                            New Font(
-                                TreeSchedulazioni.Font,
-                                FontStyle.Strikeout)
+                        New Font(
+                            TreeSchedulazioni.Font,
+                            FontStyle.Strikeout)
 
                     End If
 
-                    nodoPiano.Nodes.Add(
-                        nodoFase)
+                    nodoPiano.Nodes.Add(nodoFase)
 
                 Next
 
             Next
-
             TreeSchedulazioni.CollapseAll()
 
         Finally
@@ -514,14 +564,79 @@ Public Class FrmScheduler
 
     End Sub
 
+    'Private Sub CaricaTree()
+
+    '    TreeSchedulazioni.BeginUpdate()
+
+    '    Try
+
+    '        TreeSchedulazioni.Nodes.Clear()
+
+    '        For Each piano As ClassPiano In _scheduler.Piani
+
+    '            Dim nodoPiano As New TreeNode With {
+    '                .Name = piano.CodicePiano,
+    '                .Text = piano.CodicePiano,
+    '            .Tag = piano
+    '            }
+
+    '            If piano.Stato = Enumerazioni.CANCELLATO Then
+
+    '                nodoPiano.ForeColor = Color.Red
+
+    '                nodoPiano.NodeFont =
+    '                    New Font(
+    '                        TreeSchedulazioni.Font,
+    '                        FontStyle.Strikeout)
+
+    '            End If
+
+    '            TreeSchedulazioni.Nodes.Add(
+    '                nodoPiano)
+
+    '            For Each fase As ClassFase In piano.Fasi
+
+    '                Dim nodoFase As New TreeNode With {
+    '                    .Name = fase.CodiceFase,
+    '                    .Text = fase.CodiceFase,
+    '                    .Tag = fase
+    '                }
+
+    '                If fase.Stato = Enumerazioni.CANCELLATO Then
+
+    '                    nodoFase.ForeColor = Color.Red
+
+    '                    nodoFase.NodeFont =
+    '                        New Font(
+    '                            TreeSchedulazioni.Font,
+    '                            FontStyle.Strikeout)
+
+    '                End If
+
+    '                nodoPiano.Nodes.Add(
+    '                    nodoFase)
+
+    '            Next
+
+    '        Next
+
+    '        TreeSchedulazioni.CollapseAll()
+
+    '    Finally
+
+    '        TreeSchedulazioni.EndUpdate()
+
+    '    End Try
+
+    'End Sub
+
 #End Region
 
 #Region "Selezione Nodo"
-
     Private Sub TreeSchedulazioni_AfterSelect(
-        sender As Object,
-        e As TreeViewEventArgs) _
-        Handles TreeSchedulazioni.AfterSelect
+    sender As Object,
+    e As TreeViewEventArgs) _
+    Handles TreeSchedulazioni.AfterSelect
 
         If e.Node Is Nothing Then Exit Sub
 
@@ -530,20 +645,96 @@ Public Class FrmScheduler
         If TypeOf e.Node.Tag Is ClassPiano Then
 
             VisualizzaPiano(
-                DirectCast(
-                    e.Node.Tag,
-                    ClassPiano))
+            DirectCast(e.Node.Tag, ClassPiano))
 
         ElseIf TypeOf e.Node.Tag Is ClassFase Then
 
             VisualizzaFase(
-                DirectCast(
-                    e.Node.Tag,
-                    ClassFase))
+            DirectCast(e.Node.Tag, ClassFase))
+
+        ElseIf TypeOf e.Node.Tag Is String Then
+
+            VisualizzaProgetto(
+            DirectCast(e.Node.Tag, String))
 
         End If
 
     End Sub
+
+    Private Sub VisualizzaProgetto(
+    nomeProgetto As String)
+
+        PulisciGrid()
+
+        Dim numeroPiani As Integer = 0
+        Dim numeroFasi As Integer = 0
+
+        For Each piano As ClassPiano In _scheduler.Piani
+
+            Dim progetto As String =
+            If(piano.Progetto, "").Trim()
+
+            If progetto = "" Then
+                progetto = "(Senza progetto)"
+            End If
+
+            If String.Equals(
+            progetto,
+            nomeProgetto,
+            StringComparison.OrdinalIgnoreCase) Then
+
+                numeroPiani += 1
+
+                numeroFasi += piano.Fasi.Count
+
+            End If
+
+        Next
+
+        dgvDettaglio.Rows.Add(
+        "Tipo",
+        "PROGETTO")
+
+        dgvDettaglio.Rows.Add(
+        "Nome Progetto",
+        nomeProgetto)
+
+        dgvDettaglio.Rows.Add(
+        "Numero Piani",
+        numeroPiani)
+
+        dgvDettaglio.Rows.Add(
+        "Numero Fasi",
+        numeroFasi)
+
+    End Sub
+
+    'Private Sub TreeSchedulazioni_AfterSelect(
+    '    sender As Object,
+    '    e As TreeViewEventArgs) _
+    '    Handles TreeSchedulazioni.AfterSelect
+
+    '    If e.Node Is Nothing Then Exit Sub
+
+    '    If e.Node.Tag Is Nothing Then Exit Sub
+
+    '    If TypeOf e.Node.Tag Is ClassPiano Then
+
+    '        VisualizzaPiano(
+    '            DirectCast(
+    '                e.Node.Tag,
+    '                ClassPiano))
+
+    '    ElseIf TypeOf e.Node.Tag Is ClassFase Then
+
+    '        VisualizzaFase(
+    '            DirectCast(
+    '                e.Node.Tag,
+    '                ClassFase))
+
+    '    End If
+
+    'End Sub
 
 #End Region
 
@@ -841,10 +1032,6 @@ Public Class FrmScheduler
         Catch ex As Exception
             FrmTree.logger.Error("frmscheduler.txtricerca_KeyDown() - " & ex.Message)
         End Try
-    End Sub
-
-    Private Sub SplitContainer1_Panel1_Paint(sender As Object, e As PaintEventArgs) Handles SplitContainer1.Panel1.Paint
-
     End Sub
 
 
